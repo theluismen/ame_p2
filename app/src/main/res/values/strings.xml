@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">AME_ME_2</string>
+    <string name="background_image_desc">Required Background Image</string>
+    <string name="username_hint">Username</string>
+    <string name="password_hint">Password</string>
+    <string name="login_button_text">Login</string>
+    <string name="username_default">admin</string>
+    <string name="password_default">admin</string>
+    <string name="login_error_message">Wrong Username and Password were introduced</string>
+</resources>
