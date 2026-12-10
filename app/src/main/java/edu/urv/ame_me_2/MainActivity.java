@@ -13,15 +13,20 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import model.*;
+
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
 
         WindowCompat.enableEdgeToEdge(getWindow());
 
         setContentView(R.layout.activity_main);
+
+        /* PDF 1 */
 
         Button btnLogin = findViewById(R.id.btnLogin);
         EditText editUserName = findViewById(R.id.editUserName);
@@ -42,6 +47,10 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
+
+        /* PDF 2 */
+        DataSource data = DataSourceFactory.getDataSource(DataSource.DataSourceType.HARDCODED);
+        data.loadModel();
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
