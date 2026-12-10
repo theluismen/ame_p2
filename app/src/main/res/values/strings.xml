@@ -7,4 +7,5 @@
     <string name="username_default">admin</string>
     <string name="password_default">admin</string>
     <string name="login_error_message">Wrong Username and Password were introduced</string>
+    <string name="objectives_button_exit">Exit</string>
 </resources>

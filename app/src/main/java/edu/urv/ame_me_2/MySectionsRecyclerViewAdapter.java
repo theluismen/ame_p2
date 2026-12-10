@@ -42,6 +42,24 @@ public class MySectionsRecyclerViewAdapter extends RecyclerView.Adapter<MySectio
     public void onBindViewHolder(final ViewHolder holder, int position) {
         holder.mItem = mValues.get(position);
         holder.mContentView.setText(mValues.get(position).content);
+
+        // Icono de la sección según el id: "1" -> sections_1
+        int iconId = activity.getResources().getIdentifier(
+                "sections_" + holder.mItem.id, "drawable", activity.getPackageName());
+        holder.mIconSection.setImageResource(iconId);
+
+        // Clic sobre la tarjeta
+        holder.mCardView.setOnClickListener(v -> {
+            // Toast.makeText(activity.getApplicationContext(), "test click!", Toast.LENGTH_LONG).show();
+            activity.OpenObjectives(holder.mItem.id);
+        });
+
+        // Cara según el nivel
+        if (holder.mItem.level == 0.0) {
+            holder.mIconLevel.setImageResource(R.drawable.sad_face);
+        } else {
+            holder.mIconLevel.setImageResource(R.drawable.happy_face);
+        }
     }
 
     @Override

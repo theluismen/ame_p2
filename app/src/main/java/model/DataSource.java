@@ -45,10 +45,10 @@ public abstract class DataSource {
 
         }
 
-        if(num_ok==s.objectives.size()) {
+        if (!s.objectives.isEmpty() && num_ok == s.objectives.size()) {
             s.level = 100.0;
         }
-        else{
+        else {
             s.level = 0.0;
         }
 

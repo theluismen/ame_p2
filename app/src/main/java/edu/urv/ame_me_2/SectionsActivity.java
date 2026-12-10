@@ -1,14 +1,29 @@
 package edu.urv.ame_me_2;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import model.DataSource;
+
 public class SectionsActivity extends AppCompatActivity {
+
+    // PDF 2
+    private ActivityResultLauncher<Intent> activityResultLauncher;
+
+    public void OpenObjectives(String section_id) {
+        Intent intent = new Intent(this, ObjectivesActivity.class);
+        intent.putExtra("id", section_id);
+        activityResultLauncher.launch(intent);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -18,6 +33,20 @@ public class SectionsActivity extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
 
         setContentView(R.layout.activity_sections);
+
+        // Register the launcher for result handling
+        activityResultLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+                    // Retrieve the returned 'value' from the Intent
+                    String section_id = result.getData().getStringExtra("id");
+
+                    double level = DataSource.getInstance().Recalculate(section_id);
+
+                }
+            }
+        );
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
