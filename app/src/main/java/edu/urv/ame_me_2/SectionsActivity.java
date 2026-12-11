@@ -11,6 +11,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.FragmentManager;
 
 import model.DataSource;
 
@@ -44,6 +45,11 @@ public class SectionsActivity extends AppCompatActivity {
 
                     double level = DataSource.getInstance().Recalculate(section_id);
 
+                    FragmentManager fragmentManager = getSupportFragmentManager();
+                    SectionsFragment myFragment = (SectionsFragment)
+                            fragmentManager.findFragmentById(R.id.fragmentContainerView);
+
+                    myFragment.mAdapter.notifyDataSetChanged();
                 }
             }
         );

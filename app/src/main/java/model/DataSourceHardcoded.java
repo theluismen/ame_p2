@@ -17,7 +17,9 @@ public class DataSourceHardcoded extends DataSource{
     }
 
     @Override
-    public  void loadSection(ModSection sec){
+    public void loadSection(ModSection sec){
+        if (sec.objectives != null && !sec.objectives.isEmpty()) return;
+
         if(sec.id.equals("1")){
             sec.objectives = new ArrayList<ModObjective>();
             ModObjective o = new ModObjective("101","Eat Vegetables", ModObjective.ObjType.YES_NO,0.0,0,0,false);
@@ -25,6 +27,24 @@ public class DataSourceHardcoded extends DataSource{
             o = new ModObjective("102","Walk 60 minutes", ModObjective.ObjType.NUMBER,0.0,0,60,false);
             sec.objectives.add(o);
             o = new ModObjective("103","Drink water", ModObjective.ObjType.YES_NO,0.0,0,0,false);
+            sec.objectives.add(o);
+        }
+        else if(sec.id.equals("2")){
+            sec.objectives = new ArrayList<ModObjective>();
+            ModObjective o = new ModObjective("201","Plan your day", ModObjective.ObjType.YES_NO,0.0,0,0,false);
+            sec.objectives.add(o);
+            o = new ModObjective("202","Study 120 minutes", ModObjective.ObjType.NUMBER,0.0,0,120,false);
+            sec.objectives.add(o);
+            o = new ModObjective("203","Answer emails", ModObjective.ObjType.YES_NO,0.0,0,0,false);
+            sec.objectives.add(o);
+        }
+        else if(sec.id.equals("3")){
+            sec.objectives = new ArrayList<ModObjective>();
+            ModObjective o = new ModObjective("301","Call a friend", ModObjective.ObjType.YES_NO,0.0,0,0,false);
+            sec.objectives.add(o);
+            o = new ModObjective("302","Meet 2 people", ModObjective.ObjType.NUMBER,0.0,0,2,false);
+            sec.objectives.add(o);
+            o = new ModObjective("303","Have lunch with family", ModObjective.ObjType.YES_NO,0.0,0,0,false);
             sec.objectives.add(o);
         }
     }
